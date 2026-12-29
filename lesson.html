@@ -194,8 +194,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
 .hintline{color:var(--muted);font-weight:700;font-size:.9em}
 </style>
-<section class="slide s-plant" data-stage="1" data-title="Meet the leaf factory">
-  <h2>A leaf is a tiny food factory</h2>
+<section class="slide s-plant" data-stage="1" data-title="Meet the leaf restaurant">
+  <h2>A leaf is a tiny restaurant</h2>
   <p class="hintline">Tap the sun, the water, the air or the leaf. Watch Josh breathe in and out.</p>
   <div class="grid">
     <svg class="plant" viewBox="0 0 560 400" role="img" aria-label="A plant with the sun, roots in the soil, and air around the leaves">
@@ -267,29 +267,76 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chip{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-family:var(--display);font-size:1.25em;transition:opacity .3s,border-color .3s}
 .chip small{font-family:var(--body);font-weight:700;color:var(--muted);font-size:.6em;display:block}
 .dot{width:16px;height:16px;border-radius:50%;flex:none}
-.leafbox{width:min(220px,60vw);aspect-ratio:1;border-radius:36% 64% 40% 60%/60% 40% 60% 40%;background:var(--leaf);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:1.2em;padding:16px;margin:0 auto;transition:box-shadow .4s}
-.eq[data-step="1"] .leafbox{box-shadow:0 0 0 10px color-mix(in srgb,var(--sun) 55%,transparent)}
+
+.kitchen-wrap{display:grid;gap:10px;justify-items:center}
+.kitchen{width:min(280px,64vw);height:auto;transition:filter .4s}
+.cookpill{background:var(--sun);color:#3b2600;font-weight:800;border-radius:999px;padding:4px 16px;font-size:.9em;margin:0}
+.kitchen .plate{opacity:.25;transition:opacity .4s}
+.kitchen .steam{opacity:0}
+.kitchen .spoon,.kitchen .arm{transform-box:fill-box;transform-origin:center bottom}
+@keyframes stir{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes arm{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes rise2{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(8px,-58px);opacity:0}}
+.eq[data-step="1"] .kitchen,.eq[data-step="2"] .kitchen{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--sun) 70%,transparent))}
+.eq[data-step="1"] .spoon,.eq[data-step="2"] .spoon{animation:stir .6s ease-in-out infinite alternate}
+.eq[data-step="1"] .arm,.eq[data-step="2"] .arm{animation:arm .6s ease-in-out infinite alternate}
+.eq[data-step="2"] .steam{opacity:1}
+.eq[data-step="2"] .steam .s1{animation:rise2 2.4s ease-out infinite}
+.eq[data-step="2"] .steam .s2{animation:rise2 2.4s 1.2s ease-out infinite}
+.eq[data-step="2"] .plate{opacity:1}
 .eq .out{opacity:.35}
 .eq[data-step="2"] .out{opacity:1;border-color:var(--leaf)}
-.eq[data-step="2"] .leafbox{box-shadow:0 0 0 10px color-mix(in srgb,var(--leaf) 35%,transparent)}
+
 .cap{font-family:var(--display);font-size:1.4em;min-height:2.6em;color:var(--leaf-d)}
 .formula{color:var(--muted);font-weight:700}
 </style>
 <section class="slide s-recipe" data-stage="1" data-title="The recipe">
-  <h2>The photosynthesis recipe</h2>
+  <h2>The leaf restaurant recipe</h2>
   <div class="eq" id="eq" data-step="0">
     <div class="col">
       <div class="chip"><span class="dot" style="background:var(--sun)"></span><span>Sunlight<small>energy</small></span></div>
       <div class="chip"><span class="dot" style="background:#7cc4e8"></span><span>Water<small>from the roots</small></span></div>
       <div class="chip"><span class="dot" style="background:#9aa9a2"></span><span>Carbon dioxide<small>from the air</small></span></div>
     </div>
-    <div class="leafbox">Leaf<br>factory</div>
+    <div class="kitchen-wrap">
+      <svg class="kitchen" viewBox="0 0 260 270" role="img" aria-label="Josh the chlorophyll cook stirring a pot in the leaf restaurant">
+        <path d="M130 8C60 14 14 70 20 150C26 220 80 262 130 262C180 262 234 220 240 150C246 70 200 14 130 8Z" fill="var(--leaf)"/>
+        <rect x="60" y="22" width="140" height="26" rx="13" fill="#fff"/>
+        <text x="130" y="41" text-anchor="middle" font-family="var(--display)" font-size="15" fill="#145a32">Leaf Restaurant</text>
+        <rect x="26" y="206" width="208" height="34" rx="8" fill="#8a6a4a"/>
+        <g class="plate">
+          <ellipse cx="60" cy="204" rx="26" ry="6" fill="#fff"/>
+          <rect x="46" y="188" width="14" height="14" rx="2" fill="#fff" stroke="#e58b3a" stroke-width="3"/><rect x="60" y="192" width="12" height="12" rx="2" fill="#fff" stroke="#e58b3a" stroke-width="3"/>
+          <text x="60" y="226" text-anchor="middle" font-family="var(--display)" font-size="13" fill="#fff">Sugar</text>
+        </g>
+        <g>
+          <rect x="94" y="164" width="14" height="42" rx="4" fill="#8b8f98"/><rect x="112" y="164" width="14" height="42" rx="4" fill="#8b8f98"/>
+          <rect x="90" y="138" width="40" height="40" rx="8" fill="#2f9e5a"/>
+          <rect x="82" y="140" width="10" height="30" rx="5" fill="#1f2a4d"/>
+          <text x="110" y="162" text-anchor="middle" font-family="var(--display)" font-size="9" fill="#fff">Chlorophyll</text>
+          <circle cx="110" cy="116" r="22" fill="#f0c8a0"/>
+          <path d="M90 108c0-14 10-18 20-18s20 4 20 18c-4-6-10-9-20-9s-16 3-20 9Z" fill="#2a1f1a"/>
+          <rect x="92" y="80" width="36" height="18" rx="4" fill="#fff"/><circle cx="96" cy="78" r="9" fill="#fff"/><circle cx="110" cy="72" r="11" fill="#fff"/><circle cx="124" cy="78" r="9" fill="#fff"/>
+          <circle cx="102" cy="116" r="2.6" fill="#2a1f1a"/><circle cx="118" cy="116" r="2.6" fill="#2a1f1a"/>
+          <path d="M102 126q8 7 16 0" stroke="#8a3b30" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <circle cx="97" cy="123" r="4" fill="#f2a49a"/><circle cx="123" cy="123" r="4" fill="#f2a49a"/>
+        </g>
+        <g class="arm"><rect x="128" y="142" width="40" height="9" rx="4.5" fill="#1f2a4d" transform="rotate(18 130 146)"/><circle cx="165" cy="156" r="5" fill="#f0c8a0"/></g>
+        <path d="M156 206l-4-28h56l-4 28Z" fill="#4b4f5c"/><rect x="148" y="174" width="64" height="7" rx="3" fill="#6b6f7c"/>
+        <g class="spoon"><rect x="178" y="130" width="5" height="52" rx="2.5" fill="#d9b27a"/></g>
+        <g class="steam" font-family="var(--display)" text-anchor="middle" font-size="11" fill="#fff">
+          <g class="s1"><circle cx="176" cy="160" r="9" fill="#2f9e7e"/><text x="176" y="164">O₂</text></g>
+          <g class="s2"><circle cx="196" cy="160" r="9" fill="#2f9e7e"/><text x="196" y="164">O₂</text></g>
+        </g>
+      </svg>
+      <p class="cookpill">Chlorophyll = the cook</p>
+    </div>
     <div class="col">
       <div class="chip out"><span class="dot" style="background:#e58b3a"></span><span>Sugar<small>food for the plant</small></span></div>
       <div class="chip out"><span class="dot" style="background:#6cc3a0"></span><span>Oxygen<small>goes into the air</small></span></div>
     </div>
   </div>
-  <p class="cap" id="eqCap" aria-live="polite">Step 1. Three things go in.</p>
+  <p class="cap" id="eqCap" aria-live="polite">Step 1. Three things go into the leaf restaurant.</p>
   <div class="row">
     <button class="btn" id="eqNext">Next step</button>
     <button class="btn ghost" id="eqReset">Start again</button>
@@ -327,7 +374,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="slide s-sort" data-stage="2" data-title="Game: Sort the cargo">
   <h2>Game: sort the cargo</h2>
-  <p class="lead">The leaf factory gets a delivery. Does it go in, come out, or is it not used?</p>
+  <p class="lead">The leaf restaurant gets a delivery. Does it go in, come out, or is it not used?</p>
   <div class="game" id="sortGame"></div>
 </section>
 
@@ -412,11 +459,11 @@ const NOTES={
 7:['7 min. Two teams answer in turn. Give a point for a correct answer and a bonus for a full sentence.','Read each question aloud twice. Let teams whisper first.','Keep the tone friendly. A wrong answer is a chance to look at the slide again.'],
 8:['8 min. Students fill the sentence, then say it to a partner.','Collect it as an exit ticket: one correct sentence per student.','Extension at home: the dark box experiment.','Close: “What does a plant make with sunlight?”']};
 const PLANT={
-sun:['Sunlight','It gives energy','The leaf catches sunlight. The light gives the factory the energy to work.'],
+sun:['Sunlight','It gives energy','The leaf catches sunlight. The light gives the cook, chlorophyll, the energy to work.'],
 water:['Water','Comes up from the roots','Roots drink water from the soil. The water travels up the stem to the leaves.'],
 air:['Carbon dioxide','Comes in from the air','Leaves take in a gas from the air. It is called carbon dioxide, or CO₂. Tiny holes in the leaf let it in. Josh breathes out CO₂, so watch the puffs float to the plant.'],
-leaf:['The leaf','The kitchen','Inside the leaf is chlorophyll. It is green and it catches light. This is where sugar is made. The leaf also gives out oxygen, and Josh breathes it in.']};
-const VOCAB=[['photosynthesis','How a plant uses sunlight, water and carbon dioxide to make its own food.'],['chlorophyll','The green stuff in a leaf. It catches sunlight.'],['carbon dioxide (CO₂)','A gas in the air. Plants take it in. We breathe it out.'],['oxygen (O₂)','A gas that plants give out. We need it to breathe.'],['sugar','The food a plant makes. It gives the plant energy to grow.']];
+leaf:['The leaf','The kitchen','Inside the leaf is the kitchen. The cook is chlorophyll. It is green and it catches light to cook sugar. The leaf also gives out oxygen, and Josh breathes it in.']};
+const VOCAB=[['photosynthesis','How a plant uses sunlight, water and carbon dioxide to make its own food.'],['chlorophyll','The green stuff in a leaf. It catches sunlight. It is the cook of the leaf restaurant.'],['carbon dioxide (CO₂)','A gas in the air. Plants take it in. We breathe it out.'],['oxygen (O₂)','A gas that plants give out. We need it to breathe.'],['sugar','The food a plant makes. It gives the plant energy to grow.']];
 const SORT=[['Sunlight','in','Yes. Sunlight goes in. It gives energy.'],['Sugar','out','Yes. Sugar is made in the leaf. It is the plant’s food.'],['Water','in','Yes. Water comes up from the roots.'],['Pizza','none','Not used. A plant does not eat pizza. It makes its own food.'],['Oxygen','out','Yes. Oxygen goes out into the air.'],['Carbon dioxide','in','Yes. The leaf takes it in from the air.'],['Soil','none','Not used. Roots take water from soil, but soil is not an ingredient.']];
 const QUIZ=[['What do plants make during photosynthesis?',['Sugar','Soil','Sunlight'],0,'Plants make sugar. It is their food.'],
 ['Which gas do plants take in from the air?',['Oxygen','Carbon dioxide','Helium'],1,'Plants take in carbon dioxide.'],
@@ -473,7 +520,7 @@ $$('.hot').forEach(h=>{h.onclick=()=>plantShow(h.dataset.k);h.onkeydown=e=>{if(e
 plantShow('sun');
 
 /* recipe */
-const CAP=['Step 1. Three things go in.','Step 2. The green chlorophyll uses the light energy in the leaf.','Step 3. Sugar stays in the plant. Oxygen goes out into the air.'];
+const CAP=['Step 1. Three things go into the leaf restaurant.','Step 2. Chlorophyll is the cook. It uses light energy to cook.','Step 3. The cook serves sugar. Oxygen steam goes out into the air.'];
 let eqStep=0;
 function eqSet(n){eqStep=n;$('#eq').dataset.step=n;$('#eqCap').textContent=CAP[n];$('#eqNext').disabled=n===2}
 $('#eqNext').onclick=()=>eqSet(Math.min(2,eqStep+1));$('#eqReset').onclick=()=>eqSet(0);eqSet(0);
@@ -486,7 +533,7 @@ $('#vocab').onclick=e=>{const c=e.target.closest('.vcard');if(!c)return;const o=
 let si=0,sScore=0,sDone=false;
 function sortDraw(){
   const g=$('#sortGame');
-  if(si>=SORT.length){g.innerHTML=`<p class="score">${sScore} out of ${SORT.length}</p><p class="lead">${sScore===SORT.length?'Perfect. The factory runs well.':'Good work. Play again to get them all.'}</p><button class="btn" id="sortAgain">Play again</button>`;$('#sortAgain').onclick=()=>{si=0;sScore=0;sortDraw()};return}
+  if(si>=SORT.length){g.innerHTML=`<p class="score">${sScore} out of ${SORT.length}</p><p class="lead">${sScore===SORT.length?'Perfect. The restaurant runs well.':'Good work. Play again to get them all.'}</p><button class="btn" id="sortAgain">Play again</button>`;$('#sortAgain').onclick=()=>{si=0;sScore=0;sortDraw()};return}
   const it=SORT[si];
   g.innerHTML=`<p class="prog">Delivery ${si+1} of ${SORT.length}</p><div class="cargo">${it[0]}</div>
   <div class="choices"><button class="btn" data-a="in">Goes in</button><button class="btn" data-a="out">Comes out</button><button class="btn ghost" data-a="none">Not used</button></div>
