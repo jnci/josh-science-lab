@@ -224,6 +224,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
 .hintline{color:var(--muted);font-weight:700;font-size:.9em}
 .stack{display:grid;gap:14px}
+.plant .lf{fill:var(--leaf);transition:transform 1.2s ease,fill 1.2s ease;transform-box:fill-box}
+.plant .lf-l{transform-origin:100% 100%}.plant .lf-r{transform-origin:0% 100%}
+.plant .stem{transition:stroke 1.2s ease}
+.plant.wilt .lf{fill:#b5a24a}
+.plant.wilt .lf-l{transform:rotate(-58deg)}.plant.wilt .lf-r{transform:rotate(58deg)}
+.plant.wilt .stem{stroke:#7d7a3a}
+.plant.wilt .o2{display:none}
+.plant .hot{transition:opacity .4s}
+.plant .hot.off{opacity:.28}
 .wi h3{margin-bottom:10px}
 .wirow{display:flex;gap:8px;flex-wrap:wrap}
 .wirow button{border:2px solid var(--leaf);background:var(--surface);color:var(--leaf-d);border-radius:999px;padding:4px 14px;font-weight:800}
@@ -238,9 +247,9 @@ button{font:inherit;color:inherit;cursor:pointer}
     <svg class="plant" viewBox="0 0 560 400" role="img" aria-label="A plant with the sun, roots in the soil, and air around the leaves">
       <rect width="560" height="400" fill="var(--sky)"/>
       <rect y="290" width="560" height="110" fill="var(--soil)"/>
-      <path d="M280 292V150" stroke="var(--leaf-d)" stroke-width="9" stroke-linecap="round"/>
-      <path d="M280 205C200 195 168 135 190 100C250 110 286 152 280 205Z" fill="var(--leaf)"/>
-      <path d="M280 172C360 162 402 102 382 70C312 80 276 122 280 172Z" fill="var(--leaf)"/>
+      <path class="stem" d="M280 292V150" stroke="var(--leaf-d)" stroke-width="9" stroke-linecap="round"/>
+      <path class="lf lf-l" d="M280 205C200 195 168 135 190 100C250 110 286 152 280 205Z"/>
+      <path class="lf lf-r" d="M280 172C360 162 402 102 382 70C312 80 276 122 280 172Z"/>
       <path d="M280 292C260 330 236 345 214 372M280 292C290 330 312 348 340 372M280 292C280 330 276 352 270 380" stroke="#d8c3a5" stroke-width="5" fill="none" stroke-linecap="round"/>
       <g class="hot sel" data-k="sun" tabindex="0" role="button" aria-label="Sunlight">
         <circle class="ring" cx="90" cy="82" r="58"/>
@@ -580,7 +589,9 @@ function wiDraw(){
   $('#wiRow').innerHTML=WI.map((w,i)=>`<button data-i="${i}" aria-pressed="${wiOn[i]}">${w}</button>`).join('');
   const miss=WI.filter((w,i)=>!wiOn[i]).map(w=>w.toLowerCase());
   const o=$('#wiOut');o.className='wiout'+(miss.length?' bad':'');
-  o.textContent=miss.length?'No '+miss.join(' and no ')+'. So no sugar. The plant cannot make food.':'All three are here. The plant makes sugar.';
+  o.textContent=miss.length?'No '+miss.join(' and no ')+'. So no sugar. The plant cannot make food, so it wilts.':'All three are here. The plant makes sugar and stays strong.';
+  document.querySelector('.plant').classList.toggle('wilt',miss.length>0);
+  ['sun','water','air'].forEach((k,i)=>document.querySelector('.hot[data-k="'+k+'"]').classList.toggle('off',!wiOn[i]));
 }
 $('#wiRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;wiOn[+b.dataset.i]=!wiOn[+b.dataset.i];wiDraw()};
 wiDraw();
