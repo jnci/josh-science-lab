@@ -139,7 +139,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .meta{color:var(--muted);font-weight:700;font-size:.85em}
 </style>
 <section class="slide s-title" data-stage="0" data-title="Welcome">
-  <p class="meta">Science in English · Grades 3 and 4 · 40 minutes</p>
+  <p class="meta">Science in English · Grades 3 and 4 · 5-minute mock lesson</p>
   <h1>How do plants make their own food?</h1>
   <p class="lead">Today we learn about photosynthesis. By the end, you can say what a plant needs and what it makes.</p>
   <ul class="goals">
@@ -167,6 +167,55 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="row">
     <div class="timer" id="timer" aria-live="off">0:15</div>
     <button class="btn" id="timerBtn">Start 15 seconds</button>
+  </div>
+</section>
+
+<!-- Bridge -->
+<style>
+.s-bridge{min-height:56vh;justify-content:center}
+.bridge-wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+@media (max-width:820px){.bridge-wrap{flex-direction:column;align-items:flex-start}}
+.bridge-text{display:grid;gap:16px;flex:1 1 0;min-width:0}
+.b1{font-family:var(--display);font-size:clamp(32px,5.4vw,72px);line-height:1.1;animation:rise .4s .1s both}
+.b2{font-family:var(--display);font-size:clamp(40px,7vw,92px);line-height:1.05;color:var(--leaf-d);animation:rise .4s .8s both}
+.guess{display:flex;flex-wrap:wrap;gap:10px;animation:rise .4s 1.4s both}
+.guess span{border:2px dashed var(--line);border-radius:999px;padding:4px 16px;font-family:var(--display);font-size:clamp(18px,2.2vw,26px);color:var(--muted);background:var(--surface)}
+.b3{display:flex;gap:14px;align-items:center;flex-wrap:wrap;animation:rise .4s 1.9s both}
+.b3 span{color:var(--muted);font-weight:700}
+.josh-think{width:clamp(130px,17vw,210px);height:auto;flex:none}
+.josh-think .q{font-family:var(--display);font-size:26px;fill:var(--leaf-d);animation:pulseq 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.josh-think .q2{animation-delay:.5s}
+@keyframes pulseq{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.3);opacity:1}}
+</style>
+<section class="slide s-bridge" data-stage="0" data-title="But how?">
+  <div class="bridge-wrap">
+    <div class="bridge-text">
+      <p class="b1">Plants make their own food.</p>
+      <p class="b2">But how…?</p>
+      <div class="guess" aria-label="Ideas from the class"><span>sunlight?</span><span>water?</span><span>soil?</span><span>air?</span></div>
+      <div class="b3"><button class="btn big" id="bridgeGo">Let’s look inside a leaf</button><span>Check your guesses.</span></div>
+    </div>
+    <svg class="josh-think" viewBox="376 120 120 180" role="img" aria-label="Josh thinking about how plants make food">
+      <ellipse cx="440" cy="293" rx="34" ry="5" fill="#000" opacity=".12"/>
+
+      <g>
+        <rect x="424" y="266" width="14" height="24" rx="3" fill="#8b8f98"/><rect x="442" y="266" width="14" height="24" rx="3" fill="#8b8f98"/>
+        <rect x="421" y="288" width="19" height="6" rx="3" fill="#2b2b33"/><rect x="440" y="288" width="19" height="6" rx="3" fill="#2b2b33"/>
+        <g class="breath">
+          <rect x="426" y="232" width="28" height="38" rx="6" fill="#9fd3ee"/>
+          <rect x="414" y="230" width="18" height="40" rx="8" fill="#1f2a4d"/><rect x="448" y="230" width="18" height="40" rx="8" fill="#1f2a4d"/>
+          <rect x="406" y="236" width="11" height="30" rx="5" fill="#1f2a4d"/><rect x="463" y="236" width="11" height="30" rx="5" fill="#1f2a4d"/>
+          <circle cx="411" cy="268" r="5" fill="#f0c8a0"/><circle cx="469" cy="268" r="5" fill="#f0c8a0"/>
+        </g>
+        <rect x="434" y="226" width="12" height="8" fill="#e4b58b"/>
+        <circle cx="440" cy="206" r="26" fill="#f0c8a0"/>
+        <path d="M414 202c0-20 14-26 28-26c14 0 24 8 24 26c-6-10-14-14-26-14s-20 4-26 14Z" fill="#2a1f1a"/>
+        <circle cx="431" cy="204" r="3" fill="#2a1f1a"/><circle cx="449" cy="204" r="3" fill="#2a1f1a"/>
+        <circle class="cheek" cx="424" cy="216" r="7" fill="#f2a49a"/><circle class="cheek" cx="456" cy="216" r="7" fill="#f2a49a"/>
+        <ellipse cx="440" cy="219" rx="5" ry="4" fill="#8a3b30"/>
+      </g>
+      <text class="q" x="478" y="170">?</text><text class="q q2" x="402" y="150">?</text>
+    </svg>
   </div>
 </section>
 
@@ -466,6 +515,8 @@ const NOTES={
 6:['8 min. Students vote with cards or by standing: in, out or not used.','Pizza and soil are on purpose. Ask why they are not ingredients.','Use the feedback sentence as a model for speaking.','Differentiate: strong students explain in a full sentence.'],
 7:['7 min. Two teams answer in turn. Give a point for a correct answer and a bonus for a full sentence.','Read each question aloud twice. Let teams whisper first.','Keep the tone friendly. A wrong answer is a chance to look at the slide again.'],
 8:['8 min. Students drag the words into the sentence, then say it to a partner. Pizza and soil are decoys.','Collect it as an exit ticket: one correct sentence per student.','Extension at home: the dark box experiment.','Close: “What does a plant make with sunlight?”']};
+for(let k=8;k>=3;k--)NOTES[k+1]=NOTES[k];
+NOTES[3]=['1 min. Say: “Plants make their own food.” Pause. Then: “But how?”','Point to the class guesses from think, pair, share. Tap the guess words if students said them.','Do not answer yet. Move on: “Let’s look inside a leaf to find out.”'];
 const PLANT={
 sun:['Sunlight','It gives energy','The leaf catches sunlight. The light gives the cook, chlorophyll, the energy to work.'],
 water:['Water','Comes up from the roots','Roots drink water from the soil. The water travels up the stem to the leaves.'],
@@ -483,7 +534,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const slides=$$('.slide');let cur=0;
 
 /* stages + dots */
-$('#stages').innerHTML=STAGES.map((s,i)=>`<span class="stage" data-i="${i}">${s.n} <b>${s.m} min</b></span>`).join('');
+$('#stages').innerHTML=STAGES.map((s,i)=>`<span class="stage" data-i="${i}">${s.n}</span>`).join('');
 $('#dots').innerHTML=slides.map((s,i)=>`<button class="dotb" data-i="${i}" aria-label="Go to slide ${i+1}: ${s.dataset.title}"></button>`).join('');
 function show(i){
   cur=Math.max(0,Math.min(slides.length-1,i));
@@ -508,6 +559,7 @@ addEventListener('keydown',e=>{
 });
 
 /* opening */
+$('#bridgeGo').onclick=()=>show(cur+1);
 $('#startBtn').onclick=()=>show(1);
 $('#joshBtn').onclick=()=>{const b=$('#bubble');b.textContent=JOSH_LINES[jl++%JOSH_LINES.length];b.classList.remove('on');void b.offsetWidth;b.classList.add('on')};
 /* timer */
