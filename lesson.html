@@ -466,6 +466,76 @@ button{font:inherit;color:inherit;cursor:pointer}
 .prog{color:var(--muted);font-weight:800}
 .score{font-family:var(--display);font-size:2em}
 </style>
+<style>
+.s-grow .gwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+@media (max-width:820px){.s-grow .gwrap{grid-template-columns:1fr}}
+.s-grow .uses{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.s-grow .uses li{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:800;font-size:1.05em;opacity:.45;transition:opacity .4s,transform .4s,border-color .4s,background .4s}
+.s-grow .uses li b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--muted);font-family:var(--display);flex:none}
+.s-grow[data-g="1"] .uses li:nth-child(-n+1),.s-grow[data-g="2"] .uses li:nth-child(-n+2),.s-grow[data-g="3"] .uses li:nth-child(-n+3),.s-grow[data-g="4"] .uses li:nth-child(-n+4){opacity:1;border-color:var(--leaf);background:#eaf7ee}
+.s-grow[data-g="1"] .uses li:nth-child(1) b,.s-grow[data-g="2"] .uses li:nth-child(-n+2) b,.s-grow[data-g="3"] .uses li:nth-child(-n+3) b,.s-grow[data-g="4"] .uses li b{background:var(--leaf);color:#fff}
+.s-grow .gsvg{width:100%;max-height:calc(100vh - 330px);min-height:240px;border-radius:18px;border:1px solid var(--line);background:#e9f6ff}
+.s-grow .gsvg *{transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.s-grow .gsvg .gp{stroke:#16342a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.s-grow .gsvg .gi{transform-box:fill-box;opacity:0;transform:scale(0)}
+.s-grow .gsvg .gi.up{transform-origin:50% 100%}
+.s-grow .gsvg .gi.dn{transform-origin:50% 0}
+.s-grow .gsvg .gi.mid{transform-origin:50% 50%}
+.s-grow[data-g="0"] .gsvg .g0,.s-grow:not([data-g="0"]) .gsvg .g0{opacity:1;transform:none}
+.s-grow[data-g="0"] .gsvg .sp{opacity:1;transform:none}
+.s-grow:not([data-g="0"]) .gsvg .sp{opacity:0;transform:scale(.5)}
+.s-grow[data-g="1"] .gsvg .g1,.s-grow[data-g="2"] .gsvg .g1,.s-grow[data-g="3"] .gsvg .g1,.s-grow[data-g="4"] .gsvg .g1,
+.s-grow[data-g="2"] .gsvg .g2,.s-grow[data-g="3"] .gsvg .g2,.s-grow[data-g="4"] .gsvg .g2,
+.s-grow[data-g="3"] .gsvg .g3,.s-grow[data-g="4"] .gsvg .g3,
+.s-grow[data-g="4"] .gsvg .g4{opacity:1;transform:none}
+.s-grow .gcube{display:inline-block;width:18px;height:18px;border-radius:4px;background:#fff;border:3px solid #e58b3a;vertical-align:-3px;margin-right:6px}
+@media (prefers-reduced-motion:reduce){.s-grow .gsvg *{transition:none}}
+</style>
+<section class="slide s-grow" data-stage="1" data-key="grow" data-title="Sugar helps plants grow" data-g="0">
+  <h2>What do plants use the sugar for?</h2>
+  <div class="gwrap">
+    <div>
+      <ul class="uses" aria-label="What plants use sugar for">
+        <li><b>1</b>Grow taller</li>
+        <li><b>2</b>Grow roots</li>
+        <li><b>3</b>Make new leaves</li>
+        <li><b>4</b>Make flowers and fruit</li>
+      </ul>
+      <p class="cap" id="grCap" aria-live="polite" style="margin-top:16px"><span class="gcube"></span>Tiny plant. It needs food to grow.</p>
+    </div>
+    <svg class="gsvg" viewBox="0 0 320 300" style="overflow:hidden" role="img" aria-label="A small plant grows taller, grows roots, makes new leaves, then makes a flower and fruit when it gets sugar.">
+      <circle cx="268" cy="44" r="20" fill="var(--sun)" stroke="#16342a" stroke-width="2"/>
+      <rect x="-300" y="200" width="920" height="200" fill="#8a6a4a"/>
+      <path d="M-300 204q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#2f9e5a" stroke-width="8" stroke-linecap="round"/>
+      <g class="gi g2 dn" fill="none" stroke="#f1e2c4" stroke-width="3.5" stroke-linecap="round">
+        <path d="M160 204V262"/><path d="M160 224q-26 6-40 28"/><path d="M160 236q28 4 44 26"/><path d="M160 214q-14 4-30 6"/><path d="M160 250q-10 12-8 26"/>
+      </g>
+      <g class="gi sp up g0">
+        <path class="gp" d="M160 202V180" fill="none"/>
+        <path class="gp" d="M160 184c-12 0-18-8-18-16c10 0 18 6 18 16Z" fill="#6cc34a"/><path class="gp" d="M160 184c12 0 18-8 18-16c-10 0-18 6-18 16Z" fill="#4eaa3a"/>
+      </g>
+      <g class="gi g1 up">
+        <path class="gp" d="M160 202V104" fill="none" stroke-width="7"/>
+        <path d="M160 202V104" fill="none" stroke="#4eaa3a" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="gp" d="M160 150c-26 2-40-12-42-28c26-2 42 10 42 28Z" fill="#6cc34a"/><path class="gp" d="M160 138c26 2 40-12 42-28c-26-2-42 10-42 28Z" fill="#4eaa3a"/><path d="M160 150Q138 140 121 125" fill="none" stroke="#2f7d2a" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><path d="M160 138Q182 128 199 112" fill="none" stroke="#2f7d2a" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><path d="M158 198V108" fill="none" stroke="#fff" stroke-width="1.6" opacity=".4" stroke-linecap="round"/><path d="M128 126q10-4 22-2" fill="none" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+      </g>
+      <g class="gi g3 mid">
+        <path class="gp" d="M160 176c-28 2-46-10-48-26c28-2 46 8 48 26Z" fill="#4eaa3a"/><path class="gp" d="M160 168c28 2 46-10 48-26c-28-2-46 8-48 26Z" fill="#6cc34a"/>
+        <path class="gp" d="M160 118c-14-2-22-12-22-22c14 0 22 8 22 22Z" fill="#6cc34a"/><path class="gp" d="M160 118c14-2 22-12 22-22c-14 0-22 8-22 22Z" fill="#4eaa3a"/><path d="M160 176Q132 170 114 152" fill="none" stroke="#2f7d2a" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><path d="M160 168Q186 162 206 144" fill="none" stroke="#2f7d2a" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><path d="M160 118Q148 112 139 98" fill="none" stroke="#2f7d2a" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><path d="M160 118Q172 112 181 98" fill="none" stroke="#2f7d2a" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><path d="M122 156q10 0 20 4" fill="none" stroke="#fff" stroke-width="2" opacity=".4" stroke-linecap="round"/><path d="M178 150q10-4 20-4" fill="none" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+      </g>
+      <g class="gi g4 mid">
+        <g transform="translate(160 96)"><circle class="gp" cx="0" cy="-16" r="10" fill="#f6a5c0"/><circle class="gp" cx="15" cy="-5" r="10" fill="#f6a5c0"/><circle class="gp" cx="9" cy="12" r="10" fill="#f6a5c0"/><circle class="gp" cx="-9" cy="12" r="10" fill="#f6a5c0"/><circle class="gp" cx="-15" cy="-5" r="10" fill="#f6a5c0"/><circle cx="0" cy="0" r="14" fill="#e47aa0" opacity=".55"/><circle class="gp" cx="0" cy="0" r="9" fill="#ffcf3a"/><path d="M-2 7a7 7 0 0 0 7-8a8 8 0 0 1-7 8Z" fill="#d99a1a" opacity=".7"/><circle cx="-3" cy="-3" r="2.2" fill="#fff" opacity=".7"/><g fill="#fff" opacity=".6"><ellipse cx="-3" cy="-20" rx="3.6" ry="2"/><ellipse cx="12" cy="-9" rx="3.6" ry="2"/><ellipse cx="6" cy="8" rx="3.6" ry="2"/><ellipse cx="-12" cy="8" rx="3.6" ry="2"/><ellipse cx="-18" cy="-9" rx="3.6" ry="2"/></g><g fill="#e47aa0" opacity=".55"><path d="M2 -7a10 10 0 0 0 9 -5a8 8 0 0 1 -9 5Z"/></g></g>
+        <circle class="gp" cx="122" cy="168" r="11" fill="#e0503a"/><circle class="gp" cx="204" cy="160" r="11" fill="#e0503a"/>
+        <circle cx="125" cy="171" r="6.5" fill="#a8301f" opacity=".4"/><circle cx="207" cy="163" r="6.5" fill="#a8301f" opacity=".4"/><circle cx="118" cy="164" r="2.6" fill="#fff" opacity=".75"/><circle cx="200" cy="156" r="2.6" fill="#fff" opacity=".75"/><path d="M122 157v-5M204 149v-5" stroke="#16342a" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <div class="row">
+    <button class="btn" id="grNext"><span class="gcube"></span>Feed it sugar</button>
+    <button class="btn ghost" id="grReset">Start again</button>
+    <span class="formula">sugar → energy to grow</span>
+  </div>
+</section>
 <section class="slide s-sort" data-stage="2" data-key="sort" data-title="Game: Sort the cargo">
   <h2>Game: sort the cargo</h2>
   <p class="lead">The leaf restaurant gets a delivery. Does it go in, come out, or is it not used?</p>
@@ -556,6 +626,7 @@ think:['40 seconds. Ask the question, then start the 15-second timer.','Pair tal
 bridge:['20 seconds. Say: “Plants make their own food.” Pause. Then: “But how?”','Point to the guesses: sunlight, water, soil, air. “Let’s find out.”'],
 ingredients:['60 seconds. Say: “To cook, we need ingredients. Plants too.”','Tap sun, water and air. Three ingredients: sunlight, water, carbon dioxide.','Use the buttons: take one away and show that there is no sugar. “If one is missing, no food.”','Josh breathes out carbon dioxide for the plant. Keep it light.'],
 restaurant:['60 seconds. “Now let’s go inside the leaf. It is a restaurant.”','Chlorophyll is the cook. Click through the three steps slowly.','Say: “Chlorophyll also makes the leaf green.” Tap “Why is the leaf green?” if there is time: red and blue light are used, green is not used, which makes plants look green.','Step 3: sugar is served, oxygen goes out.'],
+grow:['30 seconds. Ask: “What do plants use the sugar for?” Take one answer.','Press “Feed it sugar” four times: taller, roots, new leaves, flowers and fruit.','Say: “Plants use sugar to grow.”'],
 sort:['The Play stage has two short activities. Use one or both, depending on time.','Students call out: in, out, or not used. Pizza and soil are decoys.'],
 quiz:['Two teams answer in turn. Skip to question 3 if time is short.','Read each question aloud twice.'],
 ticket:['40 seconds. Students drag the words into the sentence.','Pizza and soil are decoys. Read the finished sentence together.']};
@@ -637,6 +708,11 @@ let eqStep=0;
 function eqSet(n){eqStep=n;$('#eq').dataset.step=n;$('#eqCap').textContent=CAP[n];$('#eqNext').disabled=n===2}
 $('#whyBtn').onclick=()=>{const w=$('#why'),o=w.hidden;w.hidden=!o;$('#whyBtn').setAttribute('aria-expanded',o);if(o)w.scrollIntoView({behavior:'smooth',block:'nearest'})};
 $('#eqNext').onclick=()=>eqSet(Math.min(2,eqStep+1));$('#eqReset').onclick=()=>eqSet(0);eqSet(0);
+const GRCAP=['Tiny plant. It needs food to grow.','Sugar helps the plant grow taller.','Sugar helps the roots grow. Roots drink water.','Sugar makes new leaves. More leaves, more cooking.','Sugar makes flowers and fruit. Now the plant has a lot of food.'];
+let grStep=0;
+function grSet(n){grStep=n;const sl=$('.s-grow');sl.dataset.g=n;$('#grCap').innerHTML='<span class="gcube"></span>'+GRCAP[n];$('#grNext').disabled=n===4}
+$('#grNext').onclick=()=>grSet(Math.min(4,grStep+1));$('#grReset').onclick=()=>grSet(0);grSet(0);
+
 
 /* sort game */
 let si=0,sScore=0,sDone=false;
